@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vaishali Nogal - Portfolio</title>
+<style>
+/* ===== CSS VARIABLES & GLOBAL STYLES ===== */
+:root {
+    --primary-color: #000000;
+    --text-color: #333333;
+    --text-light: #6c757d;
+    --border-color: #e9ecef;
+    --background-light: #f8f9fa;
+    --background-white: #ffffff;
+    --shadow-soft: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+html {
+    scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    /* This is key for the section color change effect */
+    background-color: var(--background-white);
+    transition: background-color 0.6s ease-in-out;
+}
+
+/* ===== NAVBAR (Microsoft Inspired - Black & White Theme) ===== */
+.ms-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 52px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background-color: var(--background-white);
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    user-select: none;
+}
+
+.ms-nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 24px;
+}
+
+.ms-nav-links li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.2s ease-in-out;
+    white-space: nowrap;
+}
+
+.ms-nav-links li a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    left: 0;
+    bottom: -2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.ms-nav-links li a:hover,
+.ms-nav-links li a:focus {
+    color: var(--primary-color);
+    outline: none;
+}
+
+.ms-nav-links li a:hover::after,
+.ms-nav-links li a:focus::after {
+    width: 100%;
+}
+
+/* Hamburger for mobile */
+.ms-hamburger {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    padding: 8px;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 60vh;
+    min-height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+    display: flex; justify-content: center; align-items: center;
+    text-align: center; color: var(--background-white); padding: 0 20px;
+}
+.hero-text h1 { font-size: 2.8rem; margin-bottom: 10px; font-weight: 700; }
+.hero-text p { font-size: 1.25rem; margin-bottom: 25px; font-weight: 300; }
+.btn {
+    background: var(--primary-color); color: var(--background-white);
+    padding: 12px 24px; border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--primary-color);
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn:hover { background: rgba(0,0,0,0.8); }
+
+/* ===== MAIN CONTENT ===== */
+main { max-width: 960px; margin: 60px auto; padding: 0 20px; }
+.section {
+    margin-bottom: 60px;
+    /* Sections need transparent backgrounds for the body color to show through */
+    background-color: transparent;
+    padding: 40px 0;
+}
+.section h2 {
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    position: relative;
+    padding-bottom: 10px;
+}
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background-color: var(--border-color);
+}
+
+/* Skills Progress Bars */
+.skill-bar { margin: 15px 0; }
+label { font-weight: 600; display: block; margin-bottom: 5px; color: var(--text-color); }
+.progress { height: 10px; background: var(--border-color); border-radius: 5px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary-color); transition: width 1s ease; }
+
+/* Cards (Experience, Projects, Blog) */
+.job, .project-card, #blog article {
+    background: var(--background-white); padding: 20px; border-radius: 8px; margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.job:hover, .project-card:hover, #blog article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.job h3, .project-card h3, #blog h4 { color: var(--primary-color); margin-top: 0; margin-bottom: 8px; font-size: 1.2rem; }
+
+/* Toggle Button */
+.toggle-details-btn {
+    background: var(--background-light); color: var(--text-light); border: 1px solid var(--border-color); padding: 6px 12px;
+    border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+.toggle-details-btn:hover { background: var(--border-color); color: var(--primary-color); }
+.details { list-style-position: inside; margin-top: 12px; padding-left: 5px; }
+.hidden { display: none; }
+
+/* Contact Form */
+form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; }
+form input, form textarea {
+    padding: 12px; margin-bottom: 15px;
+    border: 1px solid var(--border-color); border-radius: 5px;
+    font-family: inherit; font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+form input:focus, form textarea:focus {
+    outline: none; border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+#form-feedback { min-height: 20px; margin-top: 10px; text-align: center; }
+
+/* Footer */
+footer {
+    text-align: center; padding: 20px; font-size: 0.9rem; color: var(--text-light);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--background-white); /* Ensures footer has a solid background */
+}
+
+/* ===== NEW: Fading Section Divider ===== */
+.section:not(:last-of-type)::after {
+    content: '';
+    display: block; /* Makes it a block-level element */
+    width: 70%;      /* The divider will take up 70% of the section's width */
+    height: 1px;    /* A thin line */
+    /* This creates the fade effect using the theme's border color */
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    /* Adds 60px of space above the divider and centers it horizontally */
+    margin: 60px auto 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    /* Mobile navigation */
+    .ms-nav-links {
+        display: none; flex-direction: column; background: var(--background-white);
+        position: absolute; top: 52px; right: 0; left: 0;
+        width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        padding: 10px 0; gap: 0; border-top: 1px solid var(--border-color);
+    }
+    .ms-nav-links li { width: 100%; }
+    .ms-nav-links li a {
+        display: block; text-align: center; padding: 12px 20px;
+    }
+    .ms-nav-links li a::after { display: none; /* Hide underline on mobile nav */ }
+    .ms-nav-links.show { display: flex; }
+    .ms-hamburger { display: block; }
+
+    /* Mobile hero text */
+    .hero-text h1 { font-size: 2rem; }
+    .hero-text p { font-size: 1.1rem; }
+
+    /* --- NEW: Reduce spacing and font sizes on mobile --- */
+    main {
+        margin: 30px auto; /* Reduced top/bottom margin for the main content */
+    }
+    .section {
+        margin-bottom: 25px; /* Reduced space between sections */
+        padding: 15px 0; /* Reduced top/bottom padding within sections */
+    }
+    .section h2 {
+        font-size: 1.75rem; /* Made section titles smaller */
+        margin-bottom: 20px; /* Reduced space below section titles */
+    }
+    .section:not(:last-of-type)::after {
+        margin: 30px auto 0; /* Reduced space around the divider */
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="ms-navbar">
+        <div class="logo">Vaishali</div>
+        <ul class="ms-nav-links" id="msNavLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="ms-hamburger" id="msHamburger" aria-label="Toggle navigation">&#9776;</button>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Hello, I'm Vaishali Nogal</h1>
+        <p>Creative Storyteller | Social Media Strategist | Web Developer</p>
+        <a href="#contact" class="btn">Hire Me</a>
+    </div>
+</div>
+
+<main>
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto;">Enthusiastic and creative professional driven by a passion for storytelling, social media trends, and content creation. Skilled in crafting engaging digital content and equipped with foundational web development expertise, eager to contribute innovative ideas and grow within a dynamic team environment. Experienced in developing Instagram content strategies, including reels and short videos, with a strong understanding of digital marketing principles to enhance brand engagement and online presence.</p>
+    </section>
+
+    <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skill-bar"><label>HTML</label><div class="progress"><div class="progress-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar"><label>CSS</label><div class="progress"><div class="progress-fill" style="width:85%"></div></div></div>
+        <div class="skill-bar"><label>JavaScript</label><div class="progress"><div class="progress-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar"><label>Content Creation</label><div class="progress"><div class="progress-fill" style="width:95%"></div></div></div>
+        <div class="skill-bar"><label>Social Media Strategy</label><div class="progress"><div class="progress-fill" style="width:90%"></div></div></div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2>Work Experience</h2>
+        <div class="job">
+            <h3>Patient Support Associate – Medical Billing & Coordination</h3>
+            <p><em>5 Tek Medical, Mohali | Feb 2025 – Present</em></p>
+            <ul class="details">
+                <li>Helped US-based patients with medication, appointments, and lab results.</li>
+                <li>Coordinated communication between patients and healthcare providers.</li>
+            </ul>
+            <button class="toggle-details-btn">Hide Details</button>
+        </div>
+        <div class="job">
+            <h3>Customer Care Executive (Blended)</h3>
+            <p><em>Teleperformance, Mohali | May 2024 – Jan 2025</em></p>
+            <ul class="details hidden">
+                <li>Handled customer queries through calls and chat.</li>
+                <li>Used SAP for data management and analysis.</li>
+            </ul>
+            <button class="toggle-details-btn">Show Details</button>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="project-card">
+            <h3>Instagram & Facebook Growth</h3>
+            <p>Managed and grew client social media profiles by developing and executing content strategies based on current trends and audience analytics.</p>
+        </div>
+        <div class="project-card">
+            <h3>Web & Landing Page Design</h3>
+            <p>Created fully responsive and aesthetically pleasing websites and landing pages for small businesses using HTML, CSS, and modern design principles.</p>
+        </div>
+    </section>
+
+    <section id="blog" class="section">
+        <h2>Blog</h2>
+        <article id="blog-article" class="project-card">
+            <h4>Why Storytelling Matters in Social Media</h4>
+            <p>In a digital world saturated with content, storytelling is the most powerful tool to connect with your audience on an emotional level, build brand trust, and drive meaningful engagement... (Read More)</p>
+        </article>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <form id="contact-form" novalidate>
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <p id="form-feedback"></p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Vaishali Nogal. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Wait for the DOM to be fully loaded before running scripts
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Toggle Mobile Menu ---
+    const msHamburger = document.getElementById('msHamburger');
+    const msNavLinks = document.getElementById('msNavLinks');
+    msHamburger.addEventListener('click', () => {
+        msNavLinks.classList.toggle('show');
+    });
+
+    // --- Close Mobile Menu on Link Click ---
+    document.querySelectorAll('.ms-nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (msNavLinks.classList.contains('show')) {
+                msNavLinks.classList.remove('show');
+            }
+        });
+    });
+
+    // --- Toggle Experience Details ---
+    document.querySelectorAll('.toggle-details-btn').forEach(btn => {
+        const details = btn.previousElementSibling;
+        if (details.classList.contains('hidden')) {
+            btn.textContent = "Show Details";
+        } else {
+            btn.textContent = "Hide Details";
+        }
+        btn.addEventListener('click', () => {
+            details.classList.toggle('hidden');
+            btn.textContent = details.classList.contains('hidden') ? "Show Details" : "Hide Details";
+        });
+    });
+
+    // --- Contact Form Validation ---
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('form-feedback');
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if (!name || !email || !message) {
+            feedback.textContent = "Please fill in all fields.";
+            feedback.style.color = "red";
+            return;
+        }
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            feedback.textContent = "Please enter a valid email address.";
+            feedback.style.color = "red";
+            return;
+        }
+        feedback.textContent = "Sending message...";
+        feedback.style.color = "var(--text-light)";
+        setTimeout(() => {
+            feedback.textContent = "Message sent successfully!";
+            feedback.style.color = "green";
+            form.reset();
+        }, 1000);
+        setTimeout(() => {
+            feedback.textContent = "";
+        }, 5000);
+    });
+
+    // --- ✨ NEW: Section Background Color Change on Scroll ✨ ---
+    const sections = document.querySelectorAll('main > .section');
+    const body = document.body;
+    
+    // Define a map of very light, subtle colors for each section
+    const colorMap = {
+        about: '#ffffff',      // Default White
+        skills: '#f8f9fa',     // Very Light Gray
+        experience: '#f1f3f5', // Light Cool Gray
+        projects: '#f8f9fa',   // Very Light Gray
+        blog: '#f1f3f5',       // Light Cool Gray
+        contact: '#ffffff'     // Default White
+    };
+
+    const observerOptions = {
+        root: null, // use the viewport as the root
+        // Trigger when a section is centered in the viewport
+        rootMargin: '-40% 0px -40% 0px', 
+        threshold: 0
+    };
+
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const sectionId = entry.target.id;
+                // Use the color from the map, or default to white
+                const color = colorMap[sectionId] || '#ffffff';
+                body.style.backgroundColor = color;
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+});
+</script>
+
+</body>
+</html>
